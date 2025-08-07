@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación de Graduación - Dámaris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <section class="portada">
+    <img src="1.jpeg" alt="Damaris con su cuadro de graduación" />
+    <h1>¡Mi Graduación!</h1>
+    <h2>Dámaris</h2>
+    <div class="decoracion">📚</div>
+    <div class="decoracion">⭐</div>
+    <div class="decoracion">✏️</div>
+  </section>
+
+  <!-- PRIMER DÍA -->
+  <section class="primer-dia">
+    <h3>El primer día...</h3>
+    <img src="2.jpeg" alt="En mi primer día de clases" />
+    <p>Así comenzó mi gran aventura en el kinder.</p>
+    <div class="decoracion">📏</div>
+    <div class="decoracion">✂️</div>
+    <div class="decoracion">🖌️</div>
+  </section>
+
+  <!-- ÚLTIMO DÍA -->
+  <section class="ultimo-dia">
+    <h3>El último día...</h3>
+    <img src="3.jpeg" alt="En mi graduación" />
+    <p>Hoy celebro el final de esta hermosa etapa y me encantaría que vengas a disfrutarlo conmigo.</p>
+    <div class="decoracion">🎓</div>
+    <div class="decoracion">📌</div>
+    <div class="decoracion">📒</div>
+  </section>
+
+  <!-- INVITACIÓN -->
+  <section class="invitacion">
+    <p class="mensaje">
+      🎓 <strong>Fiesta de Graduación</strong> 🎓<br />
+      📅 <strong>17 de agosto</strong> a las <strong>12:30 PM</strong><br />
+      📍 <strong>Dirección:</strong> Calle Ejemplo #123, Colonia Centro<br />
+      💖 ¡Será un día lleno de alegría y sorpresas!
+    </p>
+  </section>
+
+  <!-- FOTO EXTRA -->
+  <section class="extra">
+    <img src="4.jpeg" alt="Damaris sonriente" />
+  </section>
+
+  <!-- Confirmación asistencia -->
+  <section class="confirmacion">
+    <p>¿Podrás venir a mi fiesta?</p>
+    <a
+      href="https://wa.me/529931011033?text=Hola%20Dámaris,%20confirmo%20que%20asistir%C3%A9%20a%20tu%20fiesta%20de%20graduaci%C3%B3n%20%F0%9F%8E%89"
+      target="_blank"
+      rel="noopener"
+      class="btn asistir"
+      >¡Sí, asistiré!</a
+    >
+    <a
+      href="https://wa.me/529931011033?text=Hola%20Dámaris,%20no%20podr%C3%A9%20asistir%20a%20tu%20fiesta%20de%20graduaci%C3%B3n%20%F0%9F%98%94"
+      target="_blank"
+      rel="noopener"
+      class="btn no-asistir"
+      >No podré asistir</a
+    >
+  </section>
+
+  <!-- Contenedor para confeti y globos -->
+  <div id="efectos-confeti"></div>
+
+  <!-- Script para confeti y globos -->
+  <script>
+    window.addEventListener('scroll', () => {
+      const seccion = document.querySelector('.ultimo-dia');
+      const efectos = document.getElementById('efectos-confeti');
+      const rect = seccion.getBoundingClientRect();
+
+      if (rect.top < window.innerHeight * 0.75 && rect.bottom > window.innerHeight * 0.25) {
+        if (!efectos.classList.contains('activo')) {
+          efectos.classList.add('activo');
+          efectos.style.display = 'block';
+          lanzarConfetiYGlobos(efectos);
+        }
+      } else {
+        efectos.classList.remove('activo');
+        efectos.style.display = 'none';
+        efectos.innerHTML = '';
+      }
+    });
+
+    function lanzarConfetiYGlobos(contenedor) {
+      contenedor.innerHTML = '';
+
+      // Globos
+      for (let i = 0; i < 15; i++) {
+        const globo = document.createElement('div');
+        globo.classList.add('globo');
+        globo.style.left = Math.random() * 100 + 'vw';
+        globo.style.animationDuration = 5 + Math.random() * 5 + 's';
+        globo.style.fontSize = 20 + Math.random() * 20 + 'px';
+        globo.textContent = ['🎈', '🎉', '🎊'][Math.floor(Math.random() * 3)];
+        contenedor.appendChild(globo);
+      }
+
+      // Confeti
+      for (let i = 0; i < 30; i++) {
+        const confeti = document.createElement('div');
+        confeti.classList.add('confeti');
+        confeti.style.left = Math.random() * 100 + 'vw';
+        confeti.style.top = -Math.random() * 20 + 'vh';
+        confeti.style.animationDuration = 3 + Math.random() * 4 + 's';
+        confeti.style.backgroundColor = ['#d9b3ff', '#f3d1e6', '#a58bc9'][Math.floor(Math.random() * 3)];
+        contenedor.appendChild(confeti);
+      }
+    }
+  </script>
+</body>
+</html>
